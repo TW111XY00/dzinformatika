@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+</head>
+<body>
+
+<h1>Регистрация</h1>
+
+<form id="form">
+    <label>
+        Логин:
+        <input type="text" id="login" required>
+    </label>
+    <br><br>
+
+    <label>
+        Пароль:
+        <input type="password" id="password" required>
+    </label>
+    <br><br>
+
+    <label>
+        Повтор пароля:
+        <input type="password" id="confirmPassword" required>
+    </label>
+    <br><br>
+
+    <button type="submit">Отправить</button>
+</form>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(event) {
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password.length < 8) {
+        event.preventDefault();
+        alert("Пароль должен быть не менее 8 символов");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        event.preventDefault();
+        alert("Пароли не совпадают");
+        return;
+    }
+});
+</script>
+
+</body>
+</html>
